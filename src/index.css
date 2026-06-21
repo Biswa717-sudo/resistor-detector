@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+
+  /* HSL Colors for a Premium Dark Futuristic Palette */
+  --bg-base: 224, 25%, 6%;
+  --bg-surface: 223, 20%, 10%;
+  --text-primary: 210, 40%, 98%;
+  --text-secondary: 215, 20%, 65%;
+  --text-muted: 217, 10%, 45%;
+
+  --accent-primary: 263, 84%, 60%; /* Vibrant Purple */
+  --accent-secondary: 174, 86%, 50%; /* Electric Teal */
+  --accent-danger: 350, 89%, 60%; /* Warm Red */
+
+  --border-glass: rgba(255, 255, 255, 0.07);
+  --bg-glass: rgba(13, 17, 28, 0.7);
+  --bg-glass-hover: rgba(20, 26, 42, 0.8);
+  --glow-purple: rgba(139, 92, 246, 0.15);
+  --glow-teal: rgba(20, 184, 166, 0.15);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: hsl(var(--bg-base));
+  color: hsl(var(--text-primary));
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  background-image:
+    radial-gradient(circle at 10% 20%, var(--glow-purple) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, var(--glow-teal) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(9, 13, 22, 0.5) 0%, hsl(var(--bg-base)) 100%);
+  background-attachment: fixed;
+}
+
+/* Custom Grid background overlay */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+  background: var(--bg-glass-hover);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 20px;
+  transition: all 0.2s ease-in-out;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Glowing Typography */
+.text-glow-purple {
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+.text-glow-teal {
+  text-shadow: 0 0 20px rgba(20, 184, 166, 0.4);
+}
+
+.heading-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(13, 17, 28, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Animations */
+@keyframes scan-line {
+  0% { top: 0%; opacity: 0.3; }
+  50% { opacity: 0.8; }
+  100% { top: 100%; opacity: 0.3; }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+.animate-scan {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, hsl(var(--accent-secondary)), transparent);
+  box-shadow: 0 0 12px 2px hsl(var(--accent-secondary) / 0.5);
+  animation: scan-line 4s linear infinite;
+  pointer-events: none;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+/* Interactive elements */
+button, select {
+  cursor: pointer;
+  outline: none;
+}
+
+/* Resistor Visual Components */
+.resistor-body-visual {
+  height: 40px;
+  width: 180px;
+  border-radius: 20px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  box-shadow: inset 0 2px 6px rgba(255,255,255,0.15), 0 4px 10px rgba(0,0,0,0.4);
+  transition: background-color 0.3s ease;
+}
+
+/* Wire lines */
+.resistor-wire-left, .resistor-wire-right {
+  height: 4px;
+  width: 40px;
+  background: linear-gradient(180deg, #94a3b8 0%, #475569 100%);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.resistor-wire-left {
+  left: -40px;
+  border-radius: 4px 0 0 4px;
+}
+.resistor-wire-right {
+  right: -40px;
+  border-radius: 0 4px 4px 0;
+}
+
+.color-stripe {
+  height: 100%;
+  width: 10px;
+  transition: all 0.3s ease;
+  position: relative;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.color-stripe:hover {
+  transform: scaleY(1.1);
+  box-shadow: 0 0 10px rgba(255,255,255,0.4);
+}
+
+.color-stripe.active {
+  box-shadow: 0 0 0 2px white, 0 0 10px rgba(255,255,255,0.6);
+}
+
+/* Tooltip style */
+.tooltip {
+  position: relative;
+}
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.tooltip:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
